@@ -1,0 +1,50 @@
+{
+  "n_reference_rows": 5000,
+  "n_current_rows": 5000,
+  "number_of_columns": 39,
+  "number_of_drifted_columns": 6,
+  "share_drifted": 0.1538,
+  "drift_share_threshold": 0.5,
+  "dataset_drift": false,
+  "drifted_columns": [
+    {
+      "column": "time_in_hospital",
+      "method": "Wasserstein distance (normed)",
+      "score": 0.6252,
+      "threshold": 0.1
+    },
+    {
+      "column": "age",
+      "method": "Wasserstein distance (normed)",
+      "score": 0.621,
+      "threshold": 0.1
+    },
+    {
+      "column": "num_medications",
+      "method": "Wasserstein distance (normed)",
+      "score": 0.4419,
+      "threshold": 0.1
+    },
+    {
+      "column": "service_utilization",
+      "method": "Wasserstein distance (normed)",
+      "score": 0.3544,
+      "threshold": 0.1
+    },
+    {
+      "column": "number_inpatient",
+      "method": "Jensen-Shannon distance",
+      "score": 0.3389,
+      "threshold": 0.1
+    },
+    {
+      "column": "diag_1",
+      "method": "Jensen-Shannon distance",
+      "score": 0.1168,
+      "threshold": 0.1
+    }
+  ],
+  "prediction_psi": 0.363,
+  "reference_mean_score": 0.4511,
+  "current_mean_score": 0.4966
+}

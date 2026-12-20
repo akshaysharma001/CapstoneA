@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+mlruns/
+mlflow.db
+data/diabetic_data.csv
+artifacts/drift_report.html
+artifacts/current_batch.csv
+artifacts/predictions.log
