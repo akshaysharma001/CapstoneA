@@ -7,3 +7,11 @@ data/diabetic_data.csv
 artifacts/drift_report.html
 artifacts/current_batch.csv
 artifacts/predictions.log
+
+# local tooling and scratch, not part of the submission
+md2docx.py
+RUNBOOK.md
+artifacts/docker_build.log
+artifacts/docker_run.log
+*.png
+!artifacts/figures/*.png
