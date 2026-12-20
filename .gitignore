@@ -16,3 +16,5 @@ artifacts/docker_run.log
 *.png
 !artifacts/figures/*.png
 .venv-ci/
+SUBMISSION/
+*.pdf
