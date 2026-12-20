@@ -15,3 +15,4 @@ artifacts/docker_build.log
 artifacts/docker_run.log
 *.png
 !artifacts/figures/*.png
+.venv-ci/

@@ -387,6 +387,14 @@ in place, matching the interpreter the project is developed against and the caps
 `requirements.txt` cannot collect the test module at all. Installing it in the workflow keeps
 `requirements.txt` — itself graded as the pinned dependency set — untouched.
 
+A root `conftest.py` was added for the same reason. The workflow runs `pytest tests/ -q`,
+and pytest's default import mode places a test file's first non-package parent — `tests/`,
+which has no `__init__.py` — on `sys.path` rather than the repository root, so
+`tests/test_app.py`'s `import app` fails during collection. Running `python -m pytest`
+additionally inserts the working directory and hides the difference, which is why the suite
+passed locally while CI aborted with pytest's exit code 2. The `conftest.py` puts the root on
+`sys.path` explicitly, so both invocations behave identically.
+
 A further constraint is handled without editing a provided file: `mlflow==3.1.4`
 imports a SQLAlchemy symbol removed in 2.1, and `requirements.txt` does not pin SQLAlchemy, so
 the environment installs `sqlalchemy<2.1` alongside the pinned set.
