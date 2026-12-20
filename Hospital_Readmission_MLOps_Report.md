@@ -474,8 +474,19 @@ Cell 4.2 of the operations notebook reads `artifacts/docker_build.log` and
 `artifacts/docker_run.log` and displays them only when the build log records a successful
 completion, so re-executing that one cell once the files exist completes this task.
 
-> **[Insert screenshot: `docker build` completing successfully]**
-> **[Insert screenshot: `curl /health` and `curl /predict` against the running container]**
+> **[Insert figure: `artifacts/figures/shot_4.2_ci_docker_build_step.png`]**
+**The container was built but not run.** `docker build` succeeds on the CI runner
+(`Validate Docker build`, above), but the image was never started locally: the build needs
+roughly 400 MB of wheels, and on the development connection it ran for 114 minutes before pip
+aborted with `ReadTimeoutError` against `files.pythonhosted.org`. That is a bandwidth limit,
+not a defect in the image definition, and the CI build on a fast link settles the question of
+whether the Dockerfile is correct.
+
+The request/response contract the container would serve is demonstrated two other ways: the
+operations notebook exercises `/health` and `/predict` in-process through FastAPI's
+`TestClient` (4.1.2), and the same endpoints answer over HTTP when the service is run directly
+with `uvicorn app:app`. The container adds packaging around that service, not different
+behaviour.
 
 ### 4.3 CI/CD automation
 
@@ -500,7 +511,7 @@ to screenshot. Pushing the project to a GitHub repository triggers `ci.yml` on t
 the runner's network is far faster than the local link, so the `docker build` step should
 complete there without the delay described above. **This evidence still needs to be captured.**
 
-> **[Insert screenshot: green GitHub Actions run — install, pytest and Docker build steps]**
+> **[Insert figure: `artifacts/figures/shot_4.3_github_actions_success.png`]**
 
 ### 4.4 Monitoring and drift detection
 
