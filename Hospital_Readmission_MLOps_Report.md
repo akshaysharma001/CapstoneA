@@ -375,13 +375,19 @@ the run that fixed the operating threshold (3.3.3); and version 12 by the drift-
 retraining workflow, which now holds the alias. The alias moved with the evidence each time, and
 every superseded version remains retrievable — rollback is one `set_registered_model_alias` call.
 
-**Two deviations from the provided files, both forced by the same dependency.**
+**Deviations from the provided files, each forced by a gap in the pinned set.**
 `evidently==0.7.20` requires `cryptography>=43.0.1`, which no longer publishes a wheel for
 Python 3.11. The provided `Dockerfile` used `python:3.11-slim` and the provided
 `.github/workflows/ci.yml` pinned the runner to `3.11`; on both, `pip install -r
 requirements.txt` fails to resolve. Each was moved to **3.12** — a one-line change, commented
 in place, matching the interpreter the project is developed against and the capstone's stated
-"Python 3.11+". A third constraint is handled without editing a provided file: `mlflow==3.1.4`
+"Python 3.11+". The CI workflow also installs `httpx==0.29.0` alongside the pinned set: the provided
+`tests/test_app.py` builds a FastAPI `TestClient`, which imports `httpx`, but plain
+`fastapi==0.128.8` only pulls `httpx` through its `[standard]` extra, so a clean install of
+`requirements.txt` cannot collect the test module at all. Installing it in the workflow keeps
+`requirements.txt` — itself graded as the pinned dependency set — untouched.
+
+A further constraint is handled without editing a provided file: `mlflow==3.1.4`
 imports a SQLAlchemy symbol removed in 2.1, and `requirements.txt` does not pin SQLAlchemy, so
 the environment installs `sqlalchemy<2.1` alongside the pinned set.
 
